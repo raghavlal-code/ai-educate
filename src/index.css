@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.145 0.02 260);
+  --color-foreground: oklch(0.95 0.01 260);
+  --color-card: oklch(0.17 0.02 260);
+  --color-card-foreground: oklch(0.95 0.01 260);
+  --color-primary: oklch(0.55 0.22 270);
+  --color-primary-foreground: oklch(0.98 0 0);
+  --color-secondary: oklch(0.22 0.02 260);
+  --color-secondary-foreground: oklch(0.95 0.01 260);
+  --color-muted: oklch(0.22 0.02 260);
+  --color-muted-foreground: oklch(0.6 0.03 260);
+  --color-accent: oklch(0.22 0.02 260);
+  --color-accent-foreground: oklch(0.95 0.01 260);
+  --color-destructive: oklch(0.55 0.2 25);
+  --color-destructive-foreground: oklch(0.98 0 0);
+  --color-border: oklch(0.25 0.02 260);
+  --color-input: oklch(0.25 0.02 260);
+  --color-ring: oklch(0.55 0.22 270);
+  --radius: 0.75rem;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom utilities */
+@utility gradient-primary {
+  background: linear-gradient(135deg, oklch(0.55 0.22 270), oklch(0.5 0.22 280), oklch(0.5 0.2 250));
+}
+
+@utility text-gradient-primary {
+  background: linear-gradient(135deg, oklch(0.7 0.2 270), oklch(0.65 0.2 280), oklch(0.65 0.18 250));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility shadow-glow {
+  box-shadow: 0 0 20px oklch(0.55 0.22 270 / 0.3), 0 0 40px oklch(0.55 0.22 270 / 0.1);
+}
+
+/* Cosmic background keyframes */
+@keyframes cosmic-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@keyframes cosmic-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-25px, 25px) scale(0.95); }
+  66% { transform: translate(35px, -15px) scale(1.05); }
+}
+
+@keyframes cosmic-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, 20px) scale(1.08); }
+}
+
+@keyframes cosmic-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.cosmic-orb-1 {
+  animation: cosmic-float-1 20s ease-in-out infinite, cosmic-pulse 4s ease-in-out infinite;
+}
+
+.cosmic-orb-2 {
+  animation: cosmic-float-2 25s ease-in-out infinite, cosmic-pulse 5s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+.cosmic-orb-3 {
+  animation: cosmic-float-3 30s ease-in-out infinite, cosmic-pulse 6s ease-in-out infinite;
+  animation-delay: -10s;
+}
+
+.cosmic-orb-4 {
+  animation: cosmic-float-1 35s ease-in-out infinite reverse, cosmic-pulse 7s ease-in-out infinite;
+  animation-delay: -15s;
+}
